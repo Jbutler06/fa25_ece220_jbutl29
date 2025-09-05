@@ -1,0 +1,45 @@
+// Symbol table
+// Scope level 0:
+//	Symbol Name       Page Address
+//	----------------  ------------
+//	HFLOOP            3004
+//	COUNTLOOP         300C
+//	NON_ALPHA         3010
+//	AT_LEAST_A        3014
+//	ALPHA             3016
+//	MORE_THAN_Z       301B
+//	GET_NEXT          3020
+//	PRINT_HIST        3022
+//	SAVE              3022
+//	LABEL_LOOP        302F
+//	PRINT_LABEL       3031
+//	NUMLOOP_INIT      303A
+//	MSB_CHECK         303E
+//	ADD_ZERO          303F
+//	ADD_ONE           3040
+//	CONLOOP           3041
+//	PREP_PRINT        3046
+//	NUMBER            304B
+//	PRINT_NUM         304D
+//	RESTORE           3057
+//	DONE              305F
+//	NUM_BINS          3060
+//	NEG_AT            3061
+//	AT_MIN_Z          3062
+//	AT_MIN_BQ         3063
+//	HIST_ADDR         3064
+//	STR_START         3065
+//	ASCII_ZERO        3066
+//	A_MIN_TEN         3067
+//	NUM_16            3068
+//	NEW_LINE          3069
+//	SPACE             306A
+//	OUTCOUNT          306B
+//	PRISAVE_R1        306C
+//	PRISAVE_R2        306D
+//	PRISAVE_R3        306E
+//	PRISAVE_R4        306F
+//	PRISAVE_R5        3070
+//	PRISAVE_R6        3071
+//	PRISAVE_R0        3072
+

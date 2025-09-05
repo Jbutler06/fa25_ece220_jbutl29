@@ -1,0 +1,10 @@
+// Symbol table
+// Scope level 0:
+//	Symbol Name       Page Address
+//	----------------  ------------
+//	INIT              3000
+//	LOOP              3004
+//	CONLOOP           3006
+//	DONE              300B
+//	REG               300C
+

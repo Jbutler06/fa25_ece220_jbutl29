@@ -98,11 +98,113 @@ GET_NEXT
 
 PRINT_HIST
 
-; you will need to insert your code to print the histogram here
+;
+;
+;    R0 used for printing to display
+;    R1 holds counter for splicing singular ASCII value and counter for each respective line
+;    R2 holds value of hex. value (0-F)
+;    R3 holds histogram pointer
+;    R4 holds bin counter
+;    R5 holds label pointer
+;    R6 as temporary register, primarily for MSB check and current bin value
 
-; do not forget to write a brief description of the approach/algorithm
-; for your implementation, list registers used in this part of the code,
-; and provide sufficient comments
+
+SAVE
+        ST R1, PRISAVE_R1	; save R1
+        ST R2, PRISAVE_R2	; save R2
+        ST R3, PRISAVE_R3	; save R3
+	ST R4, PRISAVE_R4	; save R4
+	ST R5, PRISAVE_R5	; save R5
+	ST R6, PRISAVE_R6	; save R6
+        ST R0, PRISAVE_R0	; save R0
+
+	LD  R4, NUM_BINS	; set R4 to #27
+	LD  R5, A_MIN_TEN       ; load R5 with ASCII '@'
+        ADD R5, R5, #9          ;
+	ADD R0, R5, #0		; Load R0 with label to print
+	LD  R3, HIST_ADDR       ; load value of histogram into R3
+	BRnzp PRINT_LABEL
+
+LABEL_LOOP
+        ADD R4, R4, #-1         ; decrement bin counter
+	BRz RESTORE
+
+PRINT_LABEL
+	ADD R0, R5, #0		; load R0 with label to print
+	OUT			; print label
+	LD R0, SPACE
+	OUT			; print space
+
+	ADD R5, R5, #1          ; increment label pointer
+	AND R1, R1, #0		; initialize R4
+	ADD R1, R1, #4		; to #4
+	ST  R1, OUTCOUNT	; store current count for line in memory
+	LDR R6, R3, #0		; update R6 with current histogram value
+
+NUMLOOP_INIT
+        AND R2, R2, #0		; intialize digit to 2
+        ADD R1, R2, #0 		; intialize counter
+        ADD R1, R1, #4		; with number 4
+	ADD R6, R6, #0		; Check MSB
+
+; prints hexadecimal numbers
+MSB_CHECK
+        BRn ADD_ONE     	; check MSB of hex. number
+
+ADD_ZERO
+	BRnzp CONLOOP
+
+ADD_ONE
+	ADD R2, R2, #1          ; add 1 to digit
+
+CONLOOP
+        ADD R1, R1, #-1 	; decrement counter by 1
+        BRz PREP_PRINT          ; branch to print when counter is 0
+	ADD R2, R2, R2          ; shift digit
+        ADD R6, R6, R6  	; look at next MSB
+        BR  MSB_CHECK
+
+PREP_PRINT
+        ADD  R1, R2,  #-9 	; Check if digit <= 9
+        BRnz NUMBER		; Branch if it is a number 0-9
+        LD R1, A_MIN_TEN	; load R1 with ASCII value 'A' - #10
+        ADD R0, R2, R1		; calculate letter and load into R0
+        BR PRINT_NUM
+
+NUMBER
+        LD R1, ASCII_ZERO
+        ADD R0, R2, R1
+
+PRINT_NUM
+	OUT
+	ADD R6, R6, R6          ; prepare for next MSB, ensure next bit to read is at bits[15-12]
+	LD R1, OUTCOUNT
+	ADD R1, R1, #-1		; decrement outercounter by 1
+	ST R1, OUTCOUNT         ; store count for number length
+	BRp NUMLOOP_INIT
+	LD R0, NEW_LINE		; load R0 with line feed
+	OUT			; print new line
+	ADD R3, R3, #1		; point to next histogram bin
+	BRnzp LABEL_LOOP
+
+RESTORE
+
+        LD R1, PRISAVE_R1
+        LD R2, PRISAVE_R2
+        LD R3, PRISAVE_R3
+        LD R3, PRISAVE_R4
+        LD R5, PRISAVE_R5
+	LD R6, PRISAVE_R6
+        LD R0, PRISAVE_R0
+
+	BRnzp DONE
+
+
+; The approach used to implement the code was to break the "print histogram" command
+; into three distinct parts. A "print label" that would print the corresponding
+; character followed by a space, "print number" which would print hexadecimal number,
+; as well as a calculator reponsible for determing the
+; specific hexadecimal value in a given bin.
 
 
 
@@ -117,9 +219,27 @@ AT_MIN_BQ	.FILL xFFE0	; the difference between ASCII '@' and '`'
 HIST_ADDR	.FILL x3F00     ; histogram starting address
 STR_START	.FILL x4000	; string starting address
 
+
+
+ASCII_ZERO      .FILL x0030	; ASCII '0'
+A_MIN_TEN       .FILL x0037	; ASCII 'A' - #10
+NUM_16	        .FILL x0010
+NEW_LINE	.FILL x000A	; ASCII line feeder
+SPACE		.FILL x0020	; ASCII space
+OUTCOUNT	.BLKW #1	; space for storing outer counter
+PRISAVE_R1      .BLKW #1
+PRISAVE_R2      .BLKW #1
+PRISAVE_R3      .BLKW #1
+PRISAVE_R4      .BLKW #1
+PRISAVE_R5      .BLKW #1
+PRISAVE_R6	.BLKW #1
+PRISAVE_R0      .BLKW #1
+
+
+
 ; for testing, you can use the lines below to include the string in this
 ; program...
-; STR_START	.FILL STRING	; string starting address
+; STR_START		.FILL STRING	; string starting address
 ; STRING		.STRINGZ "This is a test of the counting frequency code.  AbCd...WxYz."
 
 
