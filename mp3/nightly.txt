@@ -1,13 +1,92 @@
 Compilation Results:
 ********************
+mp3.c:1:2: warning: data definition has no type or storage class
+    1 | ;jbutl29, amart441, mg42
+      |  ^~~~~~~
+mp3.c:1:2: warning: type defaults to ‘int’ in declaration of ‘jbutl29’ [-Wimplicit-int]
+mp3.c:1:11: warning: type defaults to ‘int’ in declaration of ‘amart441’ [-Wimplicit-int]
+    1 | ;jbutl29, amart441, mg42
+      |           ^~~~~~~~
+In file included from /usr/include/stdio.h:33,
+                 from mp3.c:2:
+/usr/lib/gcc/x86_64-redhat-linux/11/include/stddef.h:209:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘typedef’
+  209 | typedef __SIZE_TYPE__ size_t;
+      | ^~~~~~~
+In file included from /usr/include/stdio.h:43,
+                 from mp3.c:2:
+/usr/include/bits/types/struct_FILE.h:103:3: error: unknown type name ‘size_t’
+  103 |   size_t __pad5;
+      |   ^~~~~~
+/usr/include/bits/types/struct_FILE.h:106:67: error: ‘size_t’ undeclared here (not in a function)
+  106 |   char _unused2[15 * sizeof (int) - 4 * sizeof (void *) - sizeof (size_t)];
+      |                                                                   ^~~~~~
+/usr/include/bits/types/struct_FILE.h:1:1: note: ‘size_t’ is defined in header ‘<stddef.h>’; did you forget to ‘#include <stddef.h>’?
+  +++ |+#include <stddef.h>
+    1 | /* Copyright (C) 1991-2021 Free Software Foundation, Inc.
+In file included from mp3.c:2:
+/usr/include/stdio.h:327:34: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  327 |                     int __modes, size_t __n) __THROW;
+      |                                  ^~~~~~
+/usr/include/stdio.h:372:44: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  372 | extern int snprintf (char *__restrict __s, size_t __maxlen,
+      |                                            ^~~~~~
+/usr/include/stdio.h:376:45: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  376 | extern int vsnprintf (char *__restrict __s, size_t __maxlen,
+      |                                             ^~~~~~
+In file included from mp3.c:2:
+/usr/include/stdio.h:669:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘fread’
+  669 | extern size_t fread (void *__restrict __ptr, size_t __size,
+      |               ^~~~~
+/usr/include/stdio.h:675:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘fwrite’
+  675 | extern size_t fwrite (const void *__restrict __ptr, size_t __size,
+      |               ^~~~~~
+In file included from mp3.c:3:
+/usr/include/stdlib.h:97:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘__ctype_get_mb_cur_max’
+   97 | extern size_t __ctype_get_mb_cur_max (void) __THROW __wur;
+      |               ^~~~~~~~~~~~~~~~~~~~~~
+/usr/include/stdlib.h:539:22: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  539 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |                      ^~~~~~
+/usr/include/stdlib.h:542:22: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  542 | extern void *calloc (size_t __nmemb, size_t __size)
+      |                      ^~~~~~
+/usr/include/stdlib.h:542:38: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  542 | extern void *calloc (size_t __nmemb, size_t __size)
+      |                                      ^~~~~~
+/usr/include/stdlib.h:550:36: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  550 | extern void *realloc (void *__ptr, size_t __size)
+      |                                    ^~~~~~
+/usr/include/stdlib.h:827:23: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  827 |                       size_t __nmemb, size_t __size, __compar_fn_t __compar)
+      |                       ^~~~~~
+/usr/include/stdlib.h:827:39: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  827 |                       size_t __nmemb, size_t __size, __compar_fn_t __compar)
+      |                                       ^~~~~~
+/usr/include/stdlib.h:836:34: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  836 | extern void qsort (void *__base, size_t __nmemb, size_t __size,
+      |                                  ^~~~~~
+/usr/include/stdlib.h:836:50: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  836 | extern void qsort (void *__base, size_t __nmemb, size_t __size,
+      |                                                  ^~~~~~
+/usr/include/stdlib.h:928:36: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  928 | extern int mblen (const char *__s, size_t __n) __THROW;
+      |                                    ^~~~~~
+/usr/include/stdlib.h:932:48: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  932 |                    const char *__restrict __s, size_t __n) __THROW;
+      |                                                ^~~~~~
+/usr/include/stdlib.h:939:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘mbstowcs’
+  939 | extern size_t mbstowcs (wchar_t *__restrict  __pwcs,
+      |               ^~~~~~~~
+/usr/include/stdlib.h:943:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘wcstombs’
+  943 | extern size_t wcstombs (char *__restrict __s,
+      |               ^~~~~~~~
 
 Test Case 1:
 ********************
-test1 passed
-Pass the nightly test!
+Failed the nightly test!
 
 This nightly test is focusing on compilation error not functionality test.
 This nightly report only tests on the released testcases.
 There are many hidden edge testcases for this MP. Please create your own test cases.
 HIGHLY RECOMMEND YOU TO START YOUR MP EARLY!!!!!!!
-Timestamp: 2025-09-17_22:09:59
+Timestamp: 2025-09-18_22:11:50
