@@ -1,23 +1,43 @@
 Compilation Results: 
 ********************
-main.c: In function ‘main’:
-main.c:26:32: error: expected ‘;’ before ‘return’
-   26 |    ret = print_semiprimes(a, b)
-      |                                ^
-      |                                ;
-   27 |    return ret;
-      |    ~~~~~~                       
-main.c:13:14: error: variable ‘ret’ set but not used [-Werror=unused-but-set-variable]
-   13 |    int a, b, ret;
-      |              ^~~
-cc1: all warnings being treated as errors
-Compilation unsuccessful. Stopping.
-Testfile not present. Aborting test!
-Failed Part B
+Compilation successful
+
+
+Testing is_prime
+*****************
+Testing semiprimes program
+**************************
+Test 1 return incorrect
+Test 1 semiprimes passed
+
+Testfile present.
+Attempting to read test data.
+Read UIN value. 
+Succesfully read 1 line(s).
+Succesfully read 2 line(s).
+Succesfully read 3 line(s).
+Succesfully read 4 line(s).
+Succesfully read 5 line(s).
+Succesfully read 6 line(s).
+
+
+Commencing tests
+===============================
+Key 1 correct.
+Key 2 correct.
+Key 3 correct.
+Passphrase 1 correct.
+Passphrase 2 correct.
+Passphrase 3 correct.
+
+
+===============================
+All keys and passphrases verified.
+Passed Part B
 
 Failed nightly test!!!
 This nightly test is focusing on compilation error not functionality test.
 This nightly report only tests on the released testcases.
 There are many hidden edge testcases for this MP. Please create your own test cases.
 HIGHLY RECOMMEND YOU TO START YOUR MP EARLY!!!!!!!
-Timestamp: 2025-09-28_00:10:06
+Timestamp: 2025-09-29_00:10:33
