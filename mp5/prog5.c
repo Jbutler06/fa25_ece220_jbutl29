@@ -70,6 +70,7 @@ set_seed (const char seed_str[])
     int seed;
     char post[2];
     int ret_val;
+// store return value of sscanf in ret_val, if valid, will return a 1
 
     ret_val = sscanf(seed_str, "%d%1s", &seed, post);
     if (ret_val == 1) {
@@ -99,7 +100,7 @@ set_seed (const char seed_str[])
 void
 start_game (int* one, int* two, int* three, int* four)
 {
-    //your code here
+    //use dummy variable for calculations of pseudo-random number 1-8
     int x;
     x = rand();
     x %= 8;
@@ -120,7 +121,8 @@ start_game (int* one, int* two, int* three, int* four)
     x %= 8;
     x++;
     *four = x;
-
+    
+    // assign corresponding numbers to solutions
     solution1 = *one;
     solution2 = *two;
     solution3 = *three;
