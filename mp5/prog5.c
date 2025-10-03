@@ -1,4 +1,8 @@
-/*			
+/* This code utilizes three functions: set_seed, start_game, and make_guess. set_seed takes an input string from the user and stores the integer in seed, prohibting 
+ * prohibiting extraneous inputs. start_game generates the four solution numbers and stores them in their corresponding solution variables. The make_guess function			
+ * takes a guess from the user, determines if it is valid, and then uses a sequence of for-loops and if statements to determine the characteristics of the guess--those being
+ * if the guess is right, what numbers match, and what numbers are misplaced before telling the user. 
+ *
  *
  * prog5.c - source file adapted from UIUC ECE198KL Spring 2013 Program 4
  *           student code -- GOLD VERSION by Steven S. Lumetta
@@ -62,7 +66,17 @@ set_seed (const char seed_str[])
 //    Check that the return value is 1 to ensure the user enters only an integer. 
 //    Feel free to uncomment these statements, modify them, or delete these comments as necessary. 
 //    You may need to change the return statement below
-   
+
+    int seed;
+    char post[2];
+    int ret_val;
+
+    ret_val = sscanf(seed_str, "%d%1s", &seed, post);
+    if (ret_val == 1) {
+        srand(seed);
+	printf("set_seed: invalid seed\n");
+        return 1;
+       }
     return 0;
 }
 
@@ -86,7 +100,33 @@ void
 start_game (int* one, int* two, int* three, int* four)
 {
     //your code here
-    
+    int x;
+    x = rand();
+    x %= 8;
+    x++;
+    *one = x;
+
+    x = rand();
+    x %= 8;
+    x++;
+    *two = x;
+
+    x = rand();
+    x %= 8;
+    x++;
+    *three = x;
+
+    x = rand();
+    x %= 8;
+    x++;
+    *four = x;
+
+    solution1 = *one;
+    solution2 = *two;
+    solution3 = *three;
+    solution4 = *four;
+
+    guess_number = 1;
 }
 
 /*
@@ -126,6 +166,64 @@ make_guess (const char guess_str[], int* one, int* two,
 //  You should then check if the 4 integers are between 1-8. If so, it is a valid guess
 //  Otherwise, it is invalid.  
 //  Feel free to use this sscanf statement, delete these comments, and modify the return statement as needed
+    int ret_val;
+    int w;
+    int x;
+    int y;
+    int z;
+    char post[2];
+
+    ret_val = sscanf(guess_str, "%d%d%d%d%1s", &w, &x, &y, &z, post);
+    if (ret_val != 4 || ((w < 1 || w > 8) || (x < 1 || x > 8) || (y < 1 || y > 8) || (z < 1 || z > 8))) {
+        printf("make_guess: invalid guess.\n");
+	return 0;
+	}
+
+
+    *one = w;
+    *two = x;
+    *three = y;
+    *four = z;
+
+//  Check for perfect guess
+	  int i;
+          int j;
+          int perf_count = 0;
+	  int mis_count = 0;
+          int perf_idx[4];
+	  int mis_idx[4];
+          int sol_arr[4] = {solution1, solution2, solution3, solution4};
+          int guess_arr[4] = {*one, *two, *three, *four};
+
+          for (i = 0; i < 4; i++) {
+	      if (guess_arr[i] == sol_arr[i]) {
+                 perf_count++;
+                 perf_idx[i] = 1;
+		 }
+              }
+
+
+//  i used as guess pointer, j used as solution pointer
+          for (i = 0; i < 4; i++) {
+	      if (perf_idx[i] == 1) {
+		 continue;
+                 }
+	      for (j = 0; j < 4; j++) {
+		 if (perf_idx[j] == 1) {
+                    continue;
+                 }
+		 if (mis_idx[j] == 1) {
+                    continue;
+                 }
+                 else if (guess_arr[i] == sol_arr[j]) {
+		    mis_idx[j] = 1;
+		    mis_count++;
+	            }
+		 }
+	     }
+	  
+	  printf("With guess %d, you got %d perfect matches and %d misplaced matches.\n", guess_number, perf_count, mis_count);
+	  guess_number++;
     return 1;
 }
 
