@@ -74,9 +74,9 @@ set_seed (const char seed_str[])
     ret_val = sscanf(seed_str, "%d%1s", &seed, post);
     if (ret_val == 1) {
         srand(seed);
-	printf("set_seed: invalid seed\n");
         return 1;
        }
+    printf("set_seed: invalid seed\n");
     return 0;
 }
 
