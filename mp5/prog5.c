@@ -175,7 +175,7 @@ make_guess (const char guess_str[], int* one, int* two,
 
     ret_val = sscanf(guess_str, "%d%d%d%d%1s", &w, &x, &y, &z, post);
     if (ret_val != 4 || ((w < 1 || w > 8) || (x < 1 || x > 8) || (y < 1 || y > 8) || (z < 1 || z > 8))) {
-        printf("make_guess: invalid guess.\n");
+        printf("make_guess: invalid guess\n");
 	return 0;
 	}
 
@@ -185,7 +185,19 @@ make_guess (const char guess_str[], int* one, int* two,
     *three = y;
     *four = z;
 
-//  Check for perfect guess
+/*  i used to iterate through guess_arr
+ *  perf_count used to keep count of perfect guesses
+ *  mis_count used to keep count of misplaced guesses
+ *  perf_idx keeps checks if indexed element has been seen, if so, holds 1
+ *  copy_arr is used to check if the pair has been seen already by storing a 0 in that spot
+ *  sol_arr is an array of the solutions
+ *  guess_arr is an array of the guess numbers
+ *
+ *
+ *
+ *
+ *
+*/
 	  int i;
           int j;
           int perf_count = 0;
@@ -195,6 +207,7 @@ make_guess (const char guess_str[], int* one, int* two,
           int sol_arr[4] = {solution1, solution2, solution3, solution4};
           int guess_arr[4] = {*one, *two, *three, *four};
 
+//  Check for perfect guess
           for (i = 0; i < 4; i++) {
 	      if (guess_arr[i] == sol_arr[i]) {
                  perf_count++;
@@ -205,19 +218,20 @@ make_guess (const char guess_str[], int* one, int* two,
 
 //  i used as guess pointer, j used as solution pointer
           for (i = 0; i < 4; i++) {
+
+
+
 	      if (perf_idx[i] == 1) {
 		 continue;
                  }
 	      for (j = 0; j < 4; j++) {
-		 if (perf_idx[j] == 1) {
-                    continue;
-                 }
-		 if (mis_idx[j] == 1) {
+		 if (perf_idx[j] == 1 || mis_idx[j] == 1) {
                     continue;
                  }
                  else if (guess_arr[i] == sol_arr[j]) {
 		    mis_idx[j] = 1;
 		    mis_count++;
+		    break;
 	            }
 		 }
 	     }
