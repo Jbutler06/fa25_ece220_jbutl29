@@ -1,0 +1,53 @@
+Compilation Results: 
+********************
+Compilation successful
+
+
+Testing is_prime
+*****************
+is_prime tests successful: +15
+
+Testing semiprimes program
+**************************
+Test 1 return incorrect
+Test 1 semiprimes passed: +8
+Test 2 return correct: +5
+Test 2 semiprimes passed: +6
+Test 3 return incorrect
+Test 3 semiprimes passed: +6
+
+PART B
+**************************
+Testfile present.
+Attempting to read test data.
+Read UIN value. 
+Succesfully read 1 line(s).
+Succesfully read 2 line(s).
+Succesfully read 3 line(s).
+Succesfully read 4 line(s).
+Succesfully read 5 line(s).
+Succesfully read 6 line(s).
+
+
+Commencing tests
+===============================
+Key 1 correct.
+Key 2 correct.
+Key 3 correct.
+Passphrase 1 correct.
+Passphrase 2 correct.
+Passphrase 3 correct.
+
+
+===============================
+All keys and passphrases verified.
+Passed Part B: +40
+
+Grade:
+******
+Late submission: 0
+Functionality: 80
+Intro paragraph: 10 
+Total: 100
+Grading was done at: 2025-09-30_12:15:36
+Based on commit at: 2025-09-28 21:44:48
