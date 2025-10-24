@@ -1,4 +1,5 @@
 #include "game.h"
+<<<<<<< HEAD
 /* netid: jbutl29, amart441, mgt42
  * Implemented the gameplay functionality with the move functions and legal_move_check, as well as the gameplay setup with make game, remake game, get_cell and legal_move_check
  * make_game initializes the board to -1, score to 0, and stores the input values of rows and columns into the game struct. remake_game initializes the board to -1, and replaces
@@ -10,6 +11,9 @@
  *
  *
  */
+=======
+
+>>>>>>> release/main
 
 game * make_game(int rows, int cols)
 /*! Create an instance of a game structure with the given number of rows
@@ -24,6 +28,7 @@ game * make_game(int rows, int cols)
     mygame->cells = malloc(rows*cols*sizeof(cell));
 
     //YOUR CODE STARTS HERE:  Initialize all other variables in game struct
+<<<<<<< HEAD
      mygame->rows = rows;
      mygame->cols = cols;
 
@@ -34,6 +39,8 @@ game * make_game(int rows, int cols)
     }
 
     mygame->score = 0;
+=======
+>>>>>>> release/main
 
 
     return mygame;
@@ -52,6 +59,7 @@ void remake_game(game ** _cur_game_ptr,int new_rows,int new_cols)
 	(*_cur_game_ptr)->cells = malloc(new_rows*new_cols*sizeof(cell));
 
 	 //YOUR CODE STARTS HERE:  Re-initialize all other variables in game struct
+<<<<<<< HEAD
 	(*_cur_game_ptr)->rows = new_rows;
         (*_cur_game_ptr)->cols = new_cols;
 
@@ -62,6 +70,8 @@ void remake_game(game ** _cur_game_ptr,int new_rows,int new_cols)
         }
 
         (*_cur_game_ptr)->score = 0;
+=======
+>>>>>>> release/main
 
 	return;	
 }
@@ -84,6 +94,7 @@ cell * get_cell(game * cur_game, int row, int col)
 */
 {
     //YOUR CODE STARTS HERE
+<<<<<<< HEAD
     // Check if row and col exist
     cell * cell_ptr;
     if (row >= 0 && row < cur_game->rows && col >= 0 && col < cur_game->cols) {
@@ -95,6 +106,12 @@ cell * get_cell(game * cur_game, int row, int col)
 }
 
 
+=======
+
+    return NULL;
+}
+
+>>>>>>> release/main
 int move_w(game * cur_game)
 /*!Slides all of the tiles in cur_game upwards. If a tile matches with the 
    one above it, the tiles are merged by adding their values together. When
@@ -103,6 +120,7 @@ int move_w(game * cur_game)
    cell to change value, w is an invalid move and return 0. Otherwise, return 1. 
 */
 {
+<<<<<<< HEAD
 
     //Check if cell can move
     /* full is 0 when there are no filled cells between target cell and current cell; otherwise, full is 1
@@ -190,10 +208,17 @@ int move_w(game * cur_game)
     return 0;
     }
 }
+=======
+    //YOUR CODE STARTS HERE
+
+    return 1;
+};
+>>>>>>> release/main
 
 int move_s(game * cur_game) //slide down
 {
     //YOUR CODE STARTS HERE
+<<<<<<< HEAD
     //Check if cell can move
     /* full is 0 when there are no filled cells between target cell and current cell; otherwise, full is 1
     *  index points to the highest cell that has not been combined
@@ -279,11 +304,16 @@ int move_s(game * cur_game) //slide down
 
     return 0;
     }
+=======
+
+    return 1;
+>>>>>>> release/main
 };
 
 int move_a(game * cur_game) //slide left
 {
     //YOUR CODE STARTS HERE
+<<<<<<< HEAD
     //Check if cell can move
     /* full is 0 when there are no filled cells between target cell and current cell; otherwise, full is 1
     *  index points to the highest cell that has not been combined
@@ -370,10 +400,15 @@ int move_a(game * cur_game) //slide left
     return 0;
     }
 
+=======
+
+    return 1;
+>>>>>>> release/main
 };
 
 int move_d(game * cur_game){ //slide to the right
     //YOUR CODE STARTS HERE
+<<<<<<< HEAD
     //Check if cell can move
     /* full is 0 when there are no filled cells between target cell and current cell; otherwise, full is 1
     *  index points to the highest cell that has not been combined
@@ -459,6 +494,10 @@ int move_d(game * cur_game){ //slide to the right
 
     return 0;
     }
+=======
+
+    return 1;
+>>>>>>> release/main
 };
 
 int legal_move_check(game * cur_game)
@@ -468,6 +507,7 @@ int legal_move_check(game * cur_game)
  */
 {
     //YOUR CODE STARTS HERE
+<<<<<<< HEAD
     //Check if cell can move
     /* merge_st checks if there was a merge in a cell in a previous row
     *  move checks if any cell moved during move_w; 1 if yes, 0 otherwise
@@ -486,6 +526,10 @@ int legal_move_check(game * cur_game)
     else
        return 0;
 
+=======
+
+    return 1;
+>>>>>>> release/main
 }
 
 
