@@ -1,0 +1,24 @@
+Compilation Results:
+********************
+grade/grade_mp8.c:1:10: fatal error: ../game.h: No such file or directory
+    1 | #include "../game.h"
+      |          ^~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:19: grade_mp8.o] Error 1
+
+****** Testing make_game()  ******
+
+****** Testing get_cell() ******
+
+****** Testing move_d() ******
+
+****** Testing legal_move_check() ******
+
+****** Testing remake_game()*****
+
+Failed the nightly test.
+This nightly test is focusing on compilation error not functionality test.
+This nightly report only tests on the released testcases.
+There are many hidden edge testcases for this MP. Please create your own test cases.
+HIGHLY RECOMMEND YOU TO START YOUR MP EARLY!!!!!!!
+Timestamp: 2025-10-23_22:28:16
