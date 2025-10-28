@@ -28,26 +28,26 @@ timeout: the monitored command dumped core
 
 Testing destroyMaze (10 pts)
 destroyMaze score: 10 points if no memory leaks/errors otherwise 0
-==430002== Memcheck, a memory error detector
-==430002== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
-==430002== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
-==430002== Command: ./grader 1
-==430002== 
-==430002== 
-==430002== HEAP SUMMARY:
-==430002==     in use at exit: 3,041 bytes in 53 blocks
-==430002==   total heap usage: 55 allocs, 2 frees, 11,705 bytes allocated
-==430002== 
-==430002== LEAK SUMMARY:
-==430002==    definitely lost: 32 bytes in 1 blocks
-==430002==    indirectly lost: 3,009 bytes in 52 blocks
-==430002==      possibly lost: 0 bytes in 0 blocks
-==430002==    still reachable: 0 bytes in 0 blocks
-==430002==         suppressed: 0 bytes in 0 blocks
-==430002== Rerun with --leak-check=full to see details of leaked memory
-==430002== 
-==430002== For lists of detected and suppressed errors, rerun with: -s
-==430002== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==241957== Memcheck, a memory error detector
+==241957== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==241957== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==241957== Command: ./grader 1
+==241957== 
+==241957== 
+==241957== HEAP SUMMARY:
+==241957==     in use at exit: 3,041 bytes in 53 blocks
+==241957==   total heap usage: 55 allocs, 2 frees, 11,705 bytes allocated
+==241957== 
+==241957== LEAK SUMMARY:
+==241957==    definitely lost: 32 bytes in 1 blocks
+==241957==    indirectly lost: 3,009 bytes in 52 blocks
+==241957==      possibly lost: 0 bytes in 0 blocks
+==241957==    still reachable: 0 bytes in 0 blocks
+==241957==         suppressed: 0 bytes in 0 blocks
+==241957== Rerun with --leak-check=full to see details of leaked memory
+==241957== 
+==241957== For lists of detected and suppressed errors, rerun with: -s
+==241957== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 
 Testing printMaze 
 PrintMazeScore: 0
@@ -58,4 +58,4 @@ This nightly test is focusing on compilation error not functionality test.
 This nightly report only tests on the released testcases.
 There are many hidden edge testcases for this MP. Please create your own test cases.
 HIGHLY RECOMMEND YOU TO START YOUR MP EARLY!!!!!!!
-Timestamp: 2025-10-26_22:13:24
+Timestamp: 2025-10-27_22:17:40
