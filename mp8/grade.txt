@@ -1,0 +1,49 @@
+Compilation Results:
+********************
+game.c:100:5: error: expected identifier or ‘(’ before ‘return’
+  100 |     return NULL;
+      |     ^~~~~~
+game.c:101:1: error: expected identifier or ‘(’ before ‘}’ token
+  101 | }
+      | ^
+game.c:200:5: error: expected identifier or ‘(’ before ‘return’
+  200 |     return 1;
+      |     ^~~~~~
+game.c:201:1: error: expected identifier or ‘(’ before ‘}’ token
+  201 | };
+      | ^
+make: *** [Makefile:25: game.o] Error 1
+
+****** Testing make_game() out of  20 ******
+
+
+****** Testing get_cell() out of  5 ******
+
+
+****** Testing move_d() out of  8 ******
+
+
+****** Testing move_a() out of  8 ******
+
+
+****** Testing move_w() out of  16 ******
+
+
+****** Testing move_s() out of  8 ******
+
+
+****** Testing legal_move_check() out of  15 ******
+
+
+****** Testing remake_game() out of  10 ******
+
+
+Grade:
+******
+Late submission: 36
+Functionality: 0
+Comments and Style: 5
+Intro paragraph: 5
+Total: 0
+Grading was done at: 2025-10-26_00:44:52
+Based on commit at: 2025-10-24 15:12:44
