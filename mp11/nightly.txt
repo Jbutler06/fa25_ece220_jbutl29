@@ -1,0 +1,446 @@
+Compilation Results:
+********************
+In file included from main.cpp:3:
+shape.hpp: In member function ‘std::string Shape::getName()’:
+shape.hpp:27:9: error: no return statement in function returning non-void [-Werror=return-type]
+   27 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getArea() const’:
+shape.hpp:51:9: error: no return statement in function returning non-void [-Werror=return-type]
+   51 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getVolume() const’:
+shape.hpp:55:9: error: no return statement in function returning non-void [-Werror=return-type]
+   55 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getArea() const’:
+shape.hpp:91:9: error: no return statement in function returning non-void [-Werror=return-type]
+   91 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getVolume() const’:
+shape.hpp:95:9: error: no return statement in function returning non-void [-Werror=return-type]
+   95 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator+(const Circle&)’:
+shape.hpp:99:9: error: no return statement in function returning non-void [-Werror=return-type]
+   99 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator-(const Circle&)’:
+shape.hpp:103:9: error: no return statement in function returning non-void [-Werror=return-type]
+  103 |         }
+      |         ^
+shape.hpp: In member function ‘double Circle::getRadius() const’:
+shape.hpp:107:9: error: no return statement in function returning non-void [-Werror=return-type]
+  107 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getVolume() const’:
+shape.hpp:129:9: error: no return statement in function returning non-void [-Werror=return-type]
+  129 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getArea() const’:
+shape.hpp:133:9: error: no return statement in function returning non-void [-Werror=return-type]
+  133 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator+(const Sphere&)’:
+shape.hpp:137:9: error: no return statement in function returning non-void [-Werror=return-type]
+  137 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator-(const Sphere&)’:
+shape.hpp:141:9: error: no return statement in function returning non-void [-Werror=return-type]
+  141 |         }
+      |         ^
+shape.hpp: In member function ‘double Sphere::getRadius() const’:
+shape.hpp:145:9: error: no return statement in function returning non-void [-Werror=return-type]
+  145 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getVolume() const’:
+shape.hpp:164:9: error: no return statement in function returning non-void [-Werror=return-type]
+  164 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getArea() const’:
+shape.hpp:168:9: error: no return statement in function returning non-void [-Werror=return-type]
+  168 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator+(const RectPrism&)’:
+shape.hpp:172:9: error: no return statement in function returning non-void [-Werror=return-type]
+  172 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator-(const RectPrism&)’:
+shape.hpp:176:9: error: no return statement in function returning non-void [-Werror=return-type]
+  176 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getWidth() const’:
+shape.hpp:180:9: error: no return statement in function returning non-void [-Werror=return-type]
+  180 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getLength() const’:
+shape.hpp:184:9: error: no return statement in function returning non-void [-Werror=return-type]
+  184 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getHeight() const’:
+shape.hpp:188:9: error: no return statement in function returning non-void [-Werror=return-type]
+  188 |         }
+      |         ^
+cc1plus: all warnings being treated as errors
+shape.hpp: In member function ‘std::string Shape::getName()’:
+shape.hpp:27:9: error: no return statement in function returning non-void [-Werror=return-type]
+   27 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getArea() const’:
+shape.hpp:51:9: error: no return statement in function returning non-void [-Werror=return-type]
+   51 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getVolume() const’:
+shape.hpp:55:9: error: no return statement in function returning non-void [-Werror=return-type]
+   55 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getArea() const’:
+shape.hpp:91:9: error: no return statement in function returning non-void [-Werror=return-type]
+   91 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getVolume() const’:
+shape.hpp:95:9: error: no return statement in function returning non-void [-Werror=return-type]
+   95 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator+(const Circle&)’:
+shape.hpp:99:9: error: no return statement in function returning non-void [-Werror=return-type]
+   99 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator-(const Circle&)’:
+shape.hpp:103:9: error: no return statement in function returning non-void [-Werror=return-type]
+  103 |         }
+      |         ^
+shape.hpp: In member function ‘double Circle::getRadius() const’:
+shape.hpp:107:9: error: no return statement in function returning non-void [-Werror=return-type]
+  107 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getVolume() const’:
+shape.hpp:129:9: error: no return statement in function returning non-void [-Werror=return-type]
+  129 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getArea() const’:
+shape.hpp:133:9: error: no return statement in function returning non-void [-Werror=return-type]
+  133 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator+(const Sphere&)’:
+shape.hpp:137:9: error: no return statement in function returning non-void [-Werror=return-type]
+  137 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator-(const Sphere&)’:
+shape.hpp:141:9: error: no return statement in function returning non-void [-Werror=return-type]
+  141 |         }
+      |         ^
+shape.hpp: In member function ‘double Sphere::getRadius() const’:
+shape.hpp:145:9: error: no return statement in function returning non-void [-Werror=return-type]
+  145 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getVolume() const’:
+shape.hpp:164:9: error: no return statement in function returning non-void [-Werror=return-type]
+  164 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getArea() const’:
+shape.hpp:168:9: error: no return statement in function returning non-void [-Werror=return-type]
+  168 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator+(const RectPrism&)’:
+shape.hpp:172:9: error: no return statement in function returning non-void [-Werror=return-type]
+  172 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator-(const RectPrism&)’:
+shape.hpp:176:9: error: no return statement in function returning non-void [-Werror=return-type]
+  176 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getWidth() const’:
+shape.hpp:180:9: error: no return statement in function returning non-void [-Werror=return-type]
+  180 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getLength() const’:
+shape.hpp:184:9: error: no return statement in function returning non-void [-Werror=return-type]
+  184 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getHeight() const’:
+shape.hpp:188:9: error: no return statement in function returning non-void [-Werror=return-type]
+  188 |         }
+      |         ^
+cc1plus: all warnings being treated as errors
+make: *** [Makefile:2: student] Error 1
+In file included from check.hpp:10,
+                 from check.cpp:1:
+shape.hpp: In member function ‘std::string Shape::getName()’:
+shape.hpp:27:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   27 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getArea() const’:
+shape.hpp:51:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   51 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getVolume() const’:
+shape.hpp:55:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   55 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getArea() const’:
+shape.hpp:91:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   91 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getVolume() const’:
+shape.hpp:95:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   95 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator+(const Circle&)’:
+shape.hpp:99:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   99 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator-(const Circle&)’:
+shape.hpp:103:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  103 |         }
+      |         ^
+shape.hpp: In member function ‘double Circle::getRadius() const’:
+shape.hpp:107:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  107 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getVolume() const’:
+shape.hpp:129:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  129 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getArea() const’:
+shape.hpp:133:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  133 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator+(const Sphere&)’:
+shape.hpp:137:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  137 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator-(const Sphere&)’:
+shape.hpp:141:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  141 |         }
+      |         ^
+shape.hpp: In member function ‘double Sphere::getRadius() const’:
+shape.hpp:145:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  145 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getVolume() const’:
+shape.hpp:164:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  164 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getArea() const’:
+shape.hpp:168:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  168 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator+(const RectPrism&)’:
+shape.hpp:172:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  172 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator-(const RectPrism&)’:
+shape.hpp:176:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  176 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getWidth() const’:
+shape.hpp:180:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  180 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getLength() const’:
+shape.hpp:184:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  184 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getHeight() const’:
+shape.hpp:188:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  188 |         }
+      |         ^
+shape.hpp: In instantiation of ‘Rectangle<T> Rectangle<T>::operator+(const Rectangle<T>&) [with T = double]’:
+check.cpp:80:35:   required from here
+shape.hpp:59:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   59 |         }
+      |         ^
+shape.hpp: In instantiation of ‘Rectangle<T> Rectangle<T>::operator-(const Rectangle<T>&) [with T = double]’:
+check.cpp:81:35:   required from here
+shape.hpp:63:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   63 |         }
+      |         ^
+shape.hpp: In instantiation of ‘Rectangle<T> Rectangle<T>::operator-(const Rectangle<T>&) [with T = int]’:
+check.cpp:84:31:   required from here
+shape.hpp:63:9: warning: no return statement in function returning non-void [-Wreturn-type]
+shape.hpp: In instantiation of ‘T Rectangle<T>::getLength() const [with T = double]’:
+check.cpp:102:31:   required from here
+shape.hpp:71:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   71 |         }
+      |         ^
+shape.hpp: In instantiation of ‘T Rectangle<T>::getWidth() const [with T = double]’:
+check.cpp:102:64:   required from here
+shape.hpp:67:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   67 |         }
+      |         ^
+shape.hpp: In instantiation of ‘T Rectangle<T>::getWidth() const [with T = int]’:
+check.cpp:106:93:   required from here
+shape.hpp:67:9: warning: no return statement in function returning non-void [-Wreturn-type]
+In file included from check.hpp:10,
+                 from verify.cpp:1:
+shape.hpp: In member function ‘std::string Shape::getName()’:
+shape.hpp:27:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   27 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getArea() const’:
+shape.hpp:51:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   51 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getVolume() const’:
+shape.hpp:55:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   55 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getArea() const’:
+shape.hpp:91:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   91 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getVolume() const’:
+shape.hpp:95:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   95 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator+(const Circle&)’:
+shape.hpp:99:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   99 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator-(const Circle&)’:
+shape.hpp:103:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  103 |         }
+      |         ^
+shape.hpp: In member function ‘double Circle::getRadius() const’:
+shape.hpp:107:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  107 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getVolume() const’:
+shape.hpp:129:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  129 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getArea() const’:
+shape.hpp:133:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  133 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator+(const Sphere&)’:
+shape.hpp:137:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  137 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator-(const Sphere&)’:
+shape.hpp:141:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  141 |         }
+      |         ^
+shape.hpp: In member function ‘double Sphere::getRadius() const’:
+shape.hpp:145:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  145 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getVolume() const’:
+shape.hpp:164:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  164 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getArea() const’:
+shape.hpp:168:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  168 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator+(const RectPrism&)’:
+shape.hpp:172:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  172 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator-(const RectPrism&)’:
+shape.hpp:176:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  176 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getWidth() const’:
+shape.hpp:180:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  180 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getLength() const’:
+shape.hpp:184:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  184 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getHeight() const’:
+shape.hpp:188:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  188 |         }
+      |         ^
+shape.hpp: In member function ‘std::string Shape::getName()’:
+shape.hpp:27:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   27 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getArea() const’:
+shape.hpp:51:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   51 |         }
+      |         ^
+shape.hpp: In member function ‘double Rectangle<T>::getVolume() const’:
+shape.hpp:55:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   55 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getArea() const’:
+shape.hpp:91:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   91 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Circle::getVolume() const’:
+shape.hpp:95:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   95 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator+(const Circle&)’:
+shape.hpp:99:9: warning: no return statement in function returning non-void [-Wreturn-type]
+   99 |         }
+      |         ^
+shape.hpp: In member function ‘Circle Circle::operator-(const Circle&)’:
+shape.hpp:103:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  103 |         }
+      |         ^
+shape.hpp: In member function ‘double Circle::getRadius() const’:
+shape.hpp:107:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  107 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getVolume() const’:
+shape.hpp:129:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  129 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double Sphere::getArea() const’:
+shape.hpp:133:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  133 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator+(const Sphere&)’:
+shape.hpp:137:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  137 |         }
+      |         ^
+shape.hpp: In member function ‘Sphere Sphere::operator-(const Sphere&)’:
+shape.hpp:141:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  141 |         }
+      |         ^
+shape.hpp: In member function ‘double Sphere::getRadius() const’:
+shape.hpp:145:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  145 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getVolume() const’:
+shape.hpp:164:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  164 |         }
+      |         ^
+shape.hpp: In member function ‘virtual double RectPrism::getArea() const’:
+shape.hpp:168:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  168 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator+(const RectPrism&)’:
+shape.hpp:172:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  172 |         }
+      |         ^
+shape.hpp: In member function ‘RectPrism RectPrism::operator-(const RectPrism&)’:
+shape.hpp:176:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  176 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getWidth() const’:
+shape.hpp:180:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  180 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getLength() const’:
+shape.hpp:184:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  184 |         }
+      |         ^
+shape.hpp: In member function ‘double RectPrism::getHeight() const’:
+shape.hpp:188:9: warning: no return statement in function returning non-void [-Wreturn-type]
+  188 |         }
+      |         ^
+ 
+
+ ------------------- Begin Verifying MP11 ---------------------
+
+Failed the nightly test.
+This nightly test is focusing on compilation error not functionality test.
+This nightly report only tests on the released testcases.
+There are many hidden edge testcases for this MP. Please create your own test cases.
+HIGHLY RECOMMEND YOU TO START YOUR MP EARLY!!!!!!!
+Timestamp: 2025-11-14_22:30:24
