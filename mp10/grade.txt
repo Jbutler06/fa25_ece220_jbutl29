@@ -1,0 +1,65 @@
+Compilation Results:
+********************
+
+load_tuples test: 10 pts total
+Test 1: load tuple
++5: load_tuples: m,n,nnz match
++5: load_tuples: nodes match
+
+gv_tuples test: 6 pts total
+Test 2: gv
+
+set_tuples test: 44 pts total
+Test 3-0: set
++6: set_tuples: delete node at tail
+Test 3-1: set
++6: set_tuples: add node at head
+Test 3-2: set
++6: set_tuples: add node in the middle
+Test 3-3: set
++6: set_tuples: add node at tail
+Test 3-4: set
+values in node does not match
+Test 3-5: set
+values in node does not match
+Test 3-6: set
++6: set_tuples: delete node at tail
+
+add_tuples test: 15 pts total
+Test 4: add
+ +15: add_tuples pass
+
+save_tuples test: 10 pts total
+Test 6: save
+testing save_tuples, saving to save_test_tuples.txt
+
+Printing diff of save tuples. If empty, 10 pts
+diff: grade/save_test_tuples.txt: No such file or directory
+
+10
+destroy_tuples test: 5 pts total
+Printing valgrind output. If no memory leaks/errors, 5 pts
+==1194328== Memcheck, a memory error detector
+==1194328== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1194328== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==1194328== Command: ./test0 7
+==1194328== 
+==1194328== 
+==1194328== HEAP SUMMARY:
+==1194328==     in use at exit: 0 bytes in 0 blocks
+==1194328==   total heap usage: 68 allocs, 68 frees, 19,864 bytes allocated
+==1194328== 
+==1194328== All heap blocks were freed -- no leaks are possible
+==1194328== 
+==1194328== For lists of detected and suppressed errors, rerun with: -s
+==1194328== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+Grade:
+******
+Late submission: 10
+Functionality: 73.86363636363636363630
+Comments and Style: 5
+Intro paragraph: 5
+Total: 74
+Grading was done at: 2025-11-16_00:53:01
+Based on commit at: 2025-11-14 02:30:54
