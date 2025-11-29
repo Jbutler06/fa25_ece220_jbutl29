@@ -52,11 +52,9 @@ NODE* create_tree(int a[], int size )
 NODE* lowest_common_ancestor (NODE* root , int first_number , int second_number )
 {
 	// Recursive implementation:
+	if (root == NULL)
+		return NULL;
 
-	// Check if tree is empty
-	if (root == NULL || root->left == NULL || root->right == NULL) {
-		return NULL;		// Tree is either empty, a leaf, or number(s) is not in this branch
-	}
 	// If current node is one of the numbers, then that node is the ancestor
 	
 	if (root->d == first_number || root->d == second_number) {
