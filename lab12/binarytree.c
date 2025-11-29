@@ -51,8 +51,28 @@ NODE* create_tree(int a[], int size )
 /* find lowest common ancestor of two numbers  */
 NODE* lowest_common_ancestor (NODE* root , int first_number , int second_number )
 {
-	/* your code goes here */
+	// Recursive implementation:
 
+	// Check if tree is empty
+	if (root == NULL || root->left == NULL || root->right == NULL) {
+		return NULL;		// Tree is either empty, a leaf, or number(s) is not in this branch
+	}
+	// If current node is one of the numbers, then that node is the ancestor
+	
+	if (root->d == first_number || root->d == second_number) {
+		return root;
+	}
+	
+	// Check if nodes are on opposite sides of current node
+	if ((root->d >= first_number && root->d < second_number) || (root->d < first_number && root->d >= second_number)) {
+		return root;
+	}
+	else if (root->d >= first_number && root->d >= second_number) {
+		return lowest_common_ancestor(root->left, first_number, second_number);
+	}
+	else {
+		return lowest_common_ancestor(root->right, first_number, second_number);
+	}
 }
 
 
