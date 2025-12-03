@@ -1,57 +1,57 @@
 Compilation Results:
 ********************
-==536394== Memcheck, a memory error detector
-==536394== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
-==536394== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
-==536394== Command: ./mp12_test
-==536394== 
+==705102== Memcheck, a memory error detector
+==705102== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==705102== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==705102== Command: ./mp12_test
+==705102== 
  
 
  ------------------- Begin Verifying MP12 ---------------------
-==536394== Conditional jump or move depends on uninitialised value(s)
-==536394==    at 0x406491: GNode<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator==(Node<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) const (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394==    by 0x428BC8: test_node_constructor() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394==    by 0x42BFFD: main (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394== 
-==536394== Conditional jump or move depends on uninitialised value(s)
-==536394==    at 0x4065A7: GNode<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator==(Node<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) const (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394==    by 0x428BC8: test_node_constructor() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394==    by 0x42BFFD: main (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394== 
+==705102== Conditional jump or move depends on uninitialised value(s)
+==705102==    at 0x406491: GNode<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator==(Node<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) const (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102==    by 0x428BC8: test_node_constructor() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102==    by 0x42BFFD: main (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102== 
+==705102== Conditional jump or move depends on uninitialised value(s)
+==705102==    at 0x4065A7: GNode<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator==(Node<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) const (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102==    by 0x428BC8: test_node_constructor() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102==    by 0x42BFFD: main (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102== 
 terminate called after throwing an instance of 'std::logic_error'
   what():  basic_string::_M_construct null not valid
-==536394== 
-==536394== Process terminating with default action of signal 6 (SIGABRT): dumping core
-==536394==    at 0x4C1902C: __pthread_kill_implementation (in /usr/lib64/libc.so.6)
-==536394==    by 0x4BCBB85: raise (in /usr/lib64/libc.so.6)
-==536394==    by 0x4BB5872: abort (in /usr/lib64/libc.so.6)
-==536394==    by 0x490CB20: ??? (in /usr/lib64/libstdc++.so.6.0.29)
-==536394==    by 0x491853B: ??? (in /usr/lib64/libstdc++.so.6.0.29)
-==536394==    by 0x49185A6: std::terminate() (in /usr/lib64/libstdc++.so.6.0.29)
-==536394==    by 0x4918808: __cxa_throw (in /usr/lib64/libstdc++.so.6.0.29)
-==536394==    by 0x490F3D2: std::__throw_logic_error(char const*) (in /usr/lib64/libstdc++.so.6.0.29)
-==536394==    by 0x49B8A7A: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.29)
-==536394==    by 0x427E7B: Node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::getKey() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394==    by 0x406881: GNode<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator==(Node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) const (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394==    by 0x428BE9: test_node_constructor() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
-==536394== 
-==536394== HEAP SUMMARY:
-==536394==     in use at exit: 81,137 bytes in 5 blocks
-==536394==   total heap usage: 8 allocs, 3 frees, 81,223 bytes allocated
-==536394== 
-==536394== LEAK SUMMARY:
-==536394==    definitely lost: 0 bytes in 0 blocks
-==536394==    indirectly lost: 0 bytes in 0 blocks
-==536394==      possibly lost: 144 bytes in 1 blocks
-==536394==    still reachable: 80,993 bytes in 4 blocks
-==536394==                       of which reachable via heuristic:
-==536394==                         stdstring          : 66 bytes in 1 blocks
-==536394==         suppressed: 0 bytes in 0 blocks
-==536394== Rerun with --leak-check=full to see details of leaked memory
-==536394== 
-==536394== Use --track-origins=yes to see where uninitialised values come from
-==536394== For lists of detected and suppressed errors, rerun with: -s
-==536394== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+==705102== 
+==705102== Process terminating with default action of signal 6 (SIGABRT): dumping core
+==705102==    at 0x4C1902C: __pthread_kill_implementation (in /usr/lib64/libc.so.6)
+==705102==    by 0x4BCBB85: raise (in /usr/lib64/libc.so.6)
+==705102==    by 0x4BB5872: abort (in /usr/lib64/libc.so.6)
+==705102==    by 0x490CB20: ??? (in /usr/lib64/libstdc++.so.6.0.29)
+==705102==    by 0x491853B: ??? (in /usr/lib64/libstdc++.so.6.0.29)
+==705102==    by 0x49185A6: std::terminate() (in /usr/lib64/libstdc++.so.6.0.29)
+==705102==    by 0x4918808: __cxa_throw (in /usr/lib64/libstdc++.so.6.0.29)
+==705102==    by 0x490F3D2: std::__throw_logic_error(char const*) (in /usr/lib64/libstdc++.so.6.0.29)
+==705102==    by 0x49B8A7A: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (in /usr/lib64/libstdc++.so.6.0.29)
+==705102==    by 0x427E7B: Node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::getKey() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102==    by 0x406881: GNode<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator==(Node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >&) const (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102==    by 0x428BE9: test_node_constructor() (in /class/ece220/Fall2025/nightly/fa25_ece220_jbutl29/mp12/mp12_test)
+==705102== 
+==705102== HEAP SUMMARY:
+==705102==     in use at exit: 81,137 bytes in 5 blocks
+==705102==   total heap usage: 8 allocs, 3 frees, 81,223 bytes allocated
+==705102== 
+==705102== LEAK SUMMARY:
+==705102==    definitely lost: 0 bytes in 0 blocks
+==705102==    indirectly lost: 0 bytes in 0 blocks
+==705102==      possibly lost: 144 bytes in 1 blocks
+==705102==    still reachable: 80,993 bytes in 4 blocks
+==705102==                       of which reachable via heuristic:
+==705102==                         stdstring          : 66 bytes in 1 blocks
+==705102==         suppressed: 0 bytes in 0 blocks
+==705102== Rerun with --leak-check=full to see details of leaked memory
+==705102== 
+==705102== Use --track-origins=yes to see where uninitialised values come from
+==705102== For lists of detected and suppressed errors, rerun with: -s
+==705102== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
 
 Testing anagram with post order (19pts)
 
@@ -62,4 +62,4 @@ Grade:
 Late submission: 0
 Functionality: 0
 Total: 0 
-Timestamp: 2025-12-01_22:28:54
+Timestamp: 2025-12-02_22:33:16
