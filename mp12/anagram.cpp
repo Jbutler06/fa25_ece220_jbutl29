@@ -18,10 +18,15 @@ AnagramDict::AnagramDict(std::string filename) {
     std::string path = "dictionaries/" + filename_;
     std::ifstream file;
     file.open(path.c_str());
-    /**
-        Your code goes below here
-    **/
 
+    std::string word;
+    // Parse through file
+    while (file >> word){
+	addWord(word);
+    }
+
+	// Close file
+        file.close();
 }
 
 /***
@@ -35,10 +40,9 @@ Output:
 std::string - the sorted version of the input
 ***/
 std::string AnagramDict::sortWord(std::string word) {
-    /**
-        Your code goes below here
-    **/
-   return std::string();
+   std::string copy(word);
+   std::sort(copy.begin(), copy.end());
+   return copy;
 }
 
 /***
@@ -54,9 +58,33 @@ Output:
 N/A
 ***/
 void AnagramDict::addWord(std::string word) {
-    /**
-        Your code goes below here
-    **/
+    // Check if sorted word is already in tree
+    std::string sorted = sortWord(word);
+    std::list<std::string>::iterator it;
+
+
+    // Node exists in tree
+    Node<std::string, std::list<std::string> > * node = tree.find_node(sorted);
+    if (node != NULL){
+	std::list<std::string> string_list = node->getData();
+
+	// Iterate through list to find duplicates
+	 for (it = string_list.begin(); it != string_list.end(); it++){
+	    // Check if word is already in tree
+		if (word == *it)	// Word already in list; no need to add
+	           return;
+
+	}
+	string_list.push_back(word);
+	node->setData(string_list);
+
+    }
+    else {	// Node does not exist in tree
+	// Create node
+	std::list<std::string> word_list (1, word);
+	Node<std::string, std::list<std::string> > * new_node = new Node<std::string, std::list<std::string> > (sortWord(word), word_list);
+	this->tree.insert_node(this->tree.getRoot(), new_node);
+    }
 }
 
 /***
@@ -80,7 +108,51 @@ void AnagramDict::saveAnagrams(std::string order) {
         //create new file
         file.open(path.c_str(),std::ios::out);
     }
-    /**
-        Your code goes below here
-    **/
+
+    // Create list for output text
+    std::list<Node<std::string, std::list<std::string> > > output_ls;
+    std::list<Node<std::string, std::list<std::string> > >::iterator node;
+
+    if (order == "pre"){
+	tree.pre_order(tree.getRoot(), output_ls);
+
+	// Each node has a list; output list until end
+	for (node = output_ls.begin(); node != output_ls.end(); node++){
+	    std::list<std::string> words = node->getData();
+            while(!words.empty()){
+                file << words.front() << " ";
+                words.pop_front();
+            }
+	    file << std::endl;
+	}
+    }
+    else if (order == "post"){
+	tree.post_order(tree.getRoot(), output_ls);
+
+        // Each node has a list; output list until end
+        for (node = output_ls.begin(); node != output_ls.end(); node++){
+            std::list<std::string> words = node->getData();
+            while(!words.empty()){
+                file << words.front() << " ";
+		words.pop_front();
+            }
+	    file << std::endl;
+        }
+    }
+    else if (order == "in"){
+	tree.in_order(tree.getRoot(), output_ls);
+
+        // Each node has a list; output list until end
+        for (node = output_ls.begin(); node != output_ls.end(); node++){
+	    std::list<std::string> words = node->getData();
+            while(!words.empty()){
+                file << words.front() << " ";
+                words.pop_front();
+            }
+            file << std::endl;
+        }
+    }
+
+    // Close the file
+    file.close();
 }

@@ -1,3 +1,11 @@
+/* In this program, we implemented the functionality for a BST, including finding nodes, parent nodes, deleting nodes, inserting nodes, as well accessing and chnaging node values 
+ * in addition to different traversels. This is done using C++ class system, allowing us to take advantage of member functions and template our class so that it can be
+ * polymorphic under different types.
+ *
+ *
+ *
+*/
+
 #include "binary.h"
 using namespace std;
 
@@ -15,9 +23,10 @@ N/A
 ***/
 template <class T, class Y>
 Node<T, Y>::Node(T key, Y data){
-    /**
-        Your code goes below here
-    **/
+	this->key_ = key;
+	this->data_ = data;
+	this->left = NULL;
+	this->right = NULL;
 } 
 
 /***
@@ -32,10 +41,8 @@ T - returns the key of the node that is of type T
 ***/
 template <class T, class Y>
 T Node<T, Y>::getKey(){
-    /**
-        Your code goes below here
-    **/
-   return (T) NULL;
+
+   return (T) this->key_;
 }
 
 /***
@@ -50,10 +57,7 @@ Y - Returns the data of the node that is of type Y
 ***/
 template <class T, class Y>
 Y Node<T, Y>::getData(){
-    /**
-        Your code goes below here
-    **/
-   return (Y) 0;
+   return (Y) this->data_;
 }
 
 /***
@@ -68,9 +72,7 @@ N/A
 ***/
 template <class T, class Y>
 void Node<T, Y>::setKey(T key){
-    /**
-        Your code goes below here
-    **/
+	this->key_ = key;
 }
 
 /***
@@ -85,9 +87,7 @@ N/A
 ***/
 template <class T, class Y>
 void Node<T, Y>::setData(Y data){
-    /**
-        Your code goes below here
-    **/
+	this->data_ = data;
 }
 
 
@@ -105,9 +105,7 @@ N/A
 
 template <class T, class Y>
 BinaryTree<T,Y>::BinaryTree(){
-    /**
-        Your code goes below here
-    **/
+	this->root = NULL;
 }
 
 
@@ -124,9 +122,31 @@ N/A
 ***/
 template <class T, class Y>
 void BinaryTree<T,Y>::insert_node(Node<T,Y> *parent_node, Node<T,Y> *data){
-    /**
-        Your code goes below here
-    **/
+
+	// Check to see if root is empty
+	if (this->root == NULL) {
+		this->root = data;
+		return;
+	}
+	// Check to see if the current root is empty
+	if (parent_node == NULL)
+		return;
+
+	// Check to see if key exists in tree already
+	if (data->getKey() == parent_node->getKey()) {
+                return;
+        }
+	// Check to see if node is less than or greater than parent node
+	if (data->getKey() <= parent_node->getKey())
+		if (parent_node->left == NULL)	// Check to see if left child is empty before insertion
+			parent_node->left = data;
+		else // Left child exists, go to left child
+			return BinaryTree<T,Y>::insert_node(parent_node->left, data);
+	else
+		if (parent_node->right == NULL)
+			parent_node->right = data;
+		else
+			return BinaryTree<T,Y>::insert_node(parent_node->right, data);
 }
 
 /***
@@ -142,10 +162,12 @@ Node<T,Y> * - returns the parent of the node you are searching for
 ***/
 template <class T, class Y>
 Node<T,Y> * BinaryTree<T,Y>::find_node_parent(T key){
-    /**
-        Your code goes below here
-    **/
-   return NULL;
+	if (root){
+		Node<T,Y> * node = find_node_parent(root, key);
+		return node;
+	}
+	else
+		return NULL;
 }
 
 /***
@@ -161,10 +183,12 @@ Node<T,Y> * - returns the node you are searching for
 ***/
 template <class T, class Y>
 Node<T,Y> * BinaryTree<T,Y>::find_node(T key){
-    /**
-        Your code goes below here
-    **/
-   return NULL;
+	if (root){
+		Node<T,Y> * node = find_node(root, key);
+        	return node;
+	}
+	else
+		return NULL;
 }
 
 
@@ -180,9 +204,7 @@ N/A
 ***/
 template <class T, class Y>
 void BinaryTree<T,Y>::delete_node(T key){
-    /**
-        Your code goes below here
-    **/
+	root = delete_node(root, key);
 }
 
 
@@ -199,10 +221,49 @@ Node<T,Y> * - The new root since the root can be deleted.
 ***/
 template <class T, class Y>
 Node<T,Y> * BinaryTree<T,Y>::delete_node(Node<T,Y>* node, T key){
-    /**
-        Your code goes below here
-    **/
-   return NULL;
+	// Check to see if root exists; if not, do nothing
+	if (node == NULL)
+		return node;
+	// Search for node to delete
+	else if (key < node->getKey())
+		node->left = delete_node(node->left, key);
+	else if (key > node->getKey())
+		node->right = delete_node(node->right, key);
+
+	else	{	// key exists
+
+		// Carry out deletion of node
+		if (!node->left || !node->right) {
+			delete node;
+			return NULL;
+		}
+
+		else if (node->left == NULL){
+			Node<T,Y>* temp = node->right;
+			delete node;
+			return temp;
+		}
+
+		else if (node->right == NULL){
+			Node<T,Y>* temp = node->left;
+			delete node;
+			return temp;
+		}
+		else {	// Has two children
+			// Get leftmost child (child that is the least amount greater than deleted node's left child
+			Node<T,Y>* temp = node->right;
+
+			while (temp->left){
+				temp = temp->left;
+			}
+
+			node->setKey(temp->getKey());
+			node->setData(temp->getData());
+			node->right = delete_node(node->right, temp->getKey());
+
+			}
+		}
+		return node;
 }
 
 
@@ -219,15 +280,27 @@ Node<T,Y> * - Returns the parent of the key you were searching for
 ***/
 template <class T, class Y>
 Node<T,Y> * BinaryTree<T,Y>::find_node_parent(Node<T,Y> *node,T key){
-    /**
-        Your code goes below here
-    **/
-   return NULL;
+	// Check to see if node is empty; node not in tree
+	if (node == NULL )
+		return NULL;
+
+	// Check if key is in left child; otherwise, check right
+	if (node->left && (node->left->getKey() == key))
+		return node;
+	else if (node->right && (node->right->getKey() == key))
+                return node;
+	// key is not in either child, recurse
+
+	if (key < node->getKey())
+		return find_node_parent(node->left, key);
+	else
+		return find_node_parent(node->right, key);
+
 }
 
 /***
-A BinaryTree helper fuction. This function finds the node with 
-a given key for the binary tree. If the key does not exist in 
+A BinaryTree helper fuction. This function finds the node with
+a given key for the binary tree. If the key does not exist in
 the tree return NULL.
 
 Input: 
@@ -240,10 +313,19 @@ Node<T,Y> * - Returns the Node in the Tree
 ***/
 template <class T, class Y>
 Node<T,Y> * BinaryTree<T,Y>::find_node(Node<T,Y> *node,T key){
-    /**
-        Your code goes below here
-    **/
-   return NULL;
+	// Check to see if node is empty
+        if (node == NULL)
+                return NULL;
+        // Check if node with key is found
+        if (node->getKey() == key)
+                return node;
+
+        // Key is not at current node; move on to next node
+
+        if (key > node->getKey())
+                return find_node(node->right, key);
+        else
+                return find_node(node->left, key);
 }
 
 /***
@@ -260,9 +342,14 @@ N/A
 ***/
 template <class T, class Y>
 void BinaryTree<T,Y>::pre_order(Node<T,Y> *node, std::list<Node<T,Y> > &list){
-    /**
-        Your code goes below here
-    **/
+	if (node == NULL)
+		return;
+	// Push current node and recurse to left and then right
+	list.push_back(*node);
+	if (node->left)	// Check if left child exists
+		pre_order(node->left, list);
+	if (node->right) // Check if right child exists
+		pre_order(node->right, list);
 }
 
 /***
@@ -279,9 +366,17 @@ N/A
 ***/
 template <class T, class Y>
 void BinaryTree<T,Y>::in_order(Node<T,Y> *node, std::list<Node<T,Y> > &list){
-    /**
-        Your code goes below here
-    **/
+	if (node == NULL)
+		return;
+	// Search left subtree
+	if (node->left)
+		in_order(node->left, list);
+	// Push current node
+	list.push_back(*node);
+
+	// Search right subtree
+	if (node->right)
+		in_order(node->right, list);
 }
 
 /***
@@ -298,9 +393,16 @@ N/A
 ***/
 template <class T, class Y>
 void BinaryTree<T,Y>::post_order(Node<T,Y> *node, std::list<Node<T,Y> > &list){
-    /**
-        Your code goes below here
-    **/
+	if (node == NULL)
+		return;
+	// Search right subtree
+	if (node->left)
+		post_order(node->left, list);
+
+	if (node->right)
+		post_order(node->right, list);
+
+	list.push_back(*node);
 }
 
 /***
@@ -314,10 +416,8 @@ Outputs the root of the binary tree
 ***/
 template <class T, class Y>
 Node<T,Y> * BinaryTree<T,Y>::getRoot(){
-    /**
-        Your code goes below here
-    **/
-   return NULL;
+
+   return this->root;
 }
 
 
@@ -334,9 +434,14 @@ N/A
 ***/
 template <class T, class Y>
 BinaryTree<T,Y>::~BinaryTree(){
-    /**
-        Your code goes below here
-    **/
+	// Free children, then current node. Recursively call delete node
+	typename std::list<Node<T,Y> > list;
+	post_order(this->root, list);
+	// Create iterator for list
+	typename std::list<Node<T,Y> >::iterator it;
+	for (it = list.begin(); it != list.end(); it++){
+		delete_node(it->getKey());
+	}
 }
 
 template class Node<int, std::string>;
